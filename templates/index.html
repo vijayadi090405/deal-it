@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-palette="lavender" data-view-state="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141b1a">
+  <meta name="description" content="Deal-It compares Indian online shopping listings, prices, reviews and offers with clear source links.">
+  <title>Deal-It — Shopping search & price comparison</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="dot-background" id="dot-background" aria-hidden="true"></div>
+  <div class="shopping-wallpaper" aria-hidden="true">
+    <img style="left:8%;top:18%" src="https://www.google.com/s2/favicons?domain=amazon.in&sz=64" alt="">
+    <img style="left:28%;top:12%" src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=64" alt="">
+    <img style="left:62%;top:17%" src="https://www.google.com/s2/favicons?domain=myntra.com&sz=64" alt="">
+    <img style="left:89%;top:32%" src="https://www.google.com/s2/favicons?domain=ajio.com&sz=64" alt="">
+    <img style="left:15%;top:49%" src="https://www.google.com/s2/favicons?domain=croma.com&sz=64" alt="">
+    <img style="left:43%;top:58%" src="https://www.google.com/s2/favicons?domain=nykaa.com&sz=64" alt="">
+    <img style="left:79%;top:61%" src="https://www.google.com/s2/favicons?domain=tatacliq.com&sz=64" alt="">
+    <img style="left:91%;top:83%" src="https://www.google.com/s2/favicons?domain=reliancedigital.in&sz=64" alt="">
+    <img style="left:6%;top:88%" src="https://www.google.com/s2/favicons?domain=vijaysales.com&sz=64" alt="">
+    <img style="left:52%;top:88%" src="https://www.google.com/s2/favicons?domain=snapdeal.com&sz=64" alt="">
+  </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand-lockup">
+        <img src="{{ url_for('static', filename='logo.svg') }}" class="brand-mark" alt="" width="42" height="42">
+        <div><div class="brand-name">Deal<span>-It</span></div></div>
+      </div>
+      <button class="new-search-button" id="new-search" aria-label="Start a new chat"><span class="plus">＋</span> New chat</button>
+      <nav class="nav-list" aria-label="Workspace pages">
+        <button class="nav-item" data-view="history"><span class="nav-symbol">⌁</span> History</button>
+      </nav>
+      <div class="sidebar-section recent-section">
+        <div class="side-label">Chats</div>
+        <div id="recent-searches" class="recent-list"><div class="side-muted">Your searches will show here.</div></div>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="themes"><span class="nav-symbol">◐</span> Themes</button>
+        <div class="sidebar-status"><span class="status-dot"></span><span id="sidebar-status-text">Local workspace ready</span></div>
+        <div class="side-footer"><a href="/privacy">Privacy</a><span>·</span><a href="/terms">Terms</a></div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="open-sidebar" aria-label="Open menu">☰</button><button class="icon-button desktop-sidebar-toggle" id="collapse-sidebar" aria-label="Collapse or expand sidebar" title="Collapse or expand sidebar">⇤</button>
+          <div class="breadcrumb" id="breadcrumb-label">Discover</div>
+        </div>
+        <div class="header-provider-chip" id="provider-chip" title="AI and search provider status">Checking Gemini…</div>
+        <input id="image-input" type="file" accept="image/*" hidden>
+        <div class="topbar-actions">
+          <span class="today-date" id="today-date"></span>
+          <button class="icon-button theme-quick-toggle" id="quick-theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">☾</button>
+          <button class="avatar-button" id="open-settings-shortcut" title="Choose a theme" aria-label="Choose a theme">D</button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section id="home-view" class="view active-view">
+          <div class="welcome-row">
+            <div class="welcome-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span> INDIAN SHOPPING INTELLIGENCE</div>
+              <h1>What are we shopping for?</h1>
+              <p>Describe it in your own words. Deal-It compares what it can verify across Indian stores.</p>
+            </div>
+
+          </div>
+
+          <div class="composer-card" id="composer-card">
+            <div class="composer-topline"><span class="composer-label">DEAL-IT · YOUR SHOPPING CHAT</span><span class="privacy-inline">One search box · Gemini-assisted research · source links for every listing</span></div>
+            <form id="search-form" class="search-composer">
+              <label class="sr-only" for="query-input">Describe the product you want to buy</label>
+              <textarea id="query-input" rows="2" placeholder="Search a product, paste a store link, attach a photo, or ask about your results…"></textarea>
+              <div class="composer-tools">
+                <div class="composer-actions-left">
+                  <button type="button" class="composer-attach-button" id="attach-image-button" title="Attach product photo" aria-label="Attach product photo">＋ Photo</button>
+                  <span id="attached-file" class="attached-file" hidden></span>
+                </div>
+                <button class="submit-button" id="submit-search" type="submit"><span>Find my deal</span><span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+            <div class="drop-overlay" id="drop-overlay">Drop a product image here</div>
+          </div>
+
+          <div class="chat-toolbar"><span>Conversation</span><button type="button" class="quiet-button" id="clear-chat">Delete chat</button></div><section id="chat-thread" class="chat-thread" aria-label="Conversation" aria-live="polite"></section>
+
+          <section class="results-area hidden" id="results-area" aria-live="polite">
+            <div class="results-heading"><div><div class="eyebrow">YOUR SHOPPING RESEARCH</div><h2 id="results-title">Comparison results</h2><p id="results-subtitle" class="muted-text"></p></div><button class="quiet-button" id="clear-results">Clear results</button></div>
+            <div id="data-notice" class="data-notice hidden"></div>
+            <div class="summary-panel" id="summary-panel"><div class="summary-heading"><span class="summary-icon">D</span><div><strong>Deal-It's take</strong><small id="source-label">Based on retrieved listing data</small></div><button id="copy-summary" class="mini-icon-button" title="Copy summary" aria-label="Copy summary">▢</button></div><div id="summary-text" class="summary-text"></div></div>
+            <div id="response-list" class="response-list hidden" aria-label="Product results listed one by one"></div>
+            <div id="follow-up-actions" class="follow-up-actions hidden" aria-label="Suggested next actions"></div>
+            <div class="results-controls" id="results-controls"><div class="result-count" id="result-count">0 listings</div><div class="sort-controls"><label for="sort-select">Sort by</label><select id="sort-select"><option value="best">Best overall</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Rating: highest</option><option value="reviews">Most ratings</option></select><button id="toggle-filter" class="quiet-button">Filters</button></div></div>
+            <div class="filter-row hidden" id="filter-row"><label for="max-price">Maximum price (₹)</label><input id="max-price" type="number" min="0" placeholder="No limit"><label class="checkbox-label"><input id="rated-only" type="checkbox"> Has rating</label><button class="quiet-button" id="apply-filters">Apply</button></div>
+            <div class="product-grid" id="product-grid"></div>
+            <div id="no-results" class="empty-state hidden"><div class="empty-mark">⌕</div><h3>No verified product listings came back</h3><p>Deal-It will not make up products or prices. Try the direct store search links below, or check that your Gemini key is configured and your network is available.</p><button class="quiet-button" type="button" data-view="themes">Change theme</button></div>
+            <div id="store-links" class="store-links-panel"></div>
+            <div id="offers-panel" class="offers-panel hidden"></div>
+          </section>
+
+          <section class="assistant-answer-panel hidden" id="assistant-answer-panel" aria-labelledby="assistant-answer-title">
+            <div class="local-ai-heading"><div class="local-ai-mark">D</div><div><span class="eyebrow">DEAL-IT RESPONSE</span><h2 id="assistant-answer-title">About these results</h2><p id="assistant-answer-meta">Answers use the listings currently shown above.</p></div><span class="local-ai-status" id="ai-provider-chip-card">Gemini</span></div>
+            <div id="assistant-answer" class="local-ai-answer" aria-live="polite"></div>
+          </section>
+
+          <div id="home-helpers">
+          <div class="intent-label">QUICK STARTS</div>
+          <div class="task-list">
+            <button class="task-item" data-prompt="Compare the best Android phones under ₹25,000 across Indian stores"><span class="task-icon compare-icon">⇄</span><span><strong>Compare products</strong><small>Prices, ratings and review volume</small></span><span class="task-arrow">↗</span></button>
+            <button class="task-item" data-prompt="Find the best current deals and visible discounts on wireless headphones"><span class="task-icon deals-icon">%</span><span><strong>Find offers</strong><small>Coupons, bank offers and sale clues</small></span><span class="task-arrow">↗</span></button>
+            <button class="task-item" data-prompt="Analyse customer reviews for running shoes and summarise common pros and cons"><span class="task-icon review-icon">≋</span><span><strong>Understand reviews</strong><small>What buyers praise or complain about</small></span><span class="task-arrow">↗</span></button>
+            <button class="task-item" data-prompt="Find similar alternatives to the product I share, sorted by value for money"><span class="task-icon similar-icon">⤳</span><span><strong>Find alternatives</strong><small>Similar options across stores</small></span><span class="task-arrow">↗</span></button>
+          </div>
+          <button type="button" class="sample-mode-button" id="demo-button">Try a sample comparison</button>
+
+          <div class="marketplaces-strip">
+            <div><span class="eyebrow">STORE COVERAGE</span><div class="store-strip-title">Search the places people actually shop.</div><div class="store-strip-sub">Search availability varies by retailer and search provider.</div></div>
+            <div class="store-favicons" aria-label="Supported retailer domains">
+              <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" title="Amazon India"><img src="https://www.google.com/s2/favicons?domain=amazon.in&sz=64" alt="Amazon favicon" loading="lazy"></a>
+              <a href="https://www.flipkart.com" target="_blank" rel="noopener noreferrer" title="Flipkart"><img src="https://www.google.com/s2/favicons?domain=flipkart.com&sz=64" alt="Flipkart favicon" loading="lazy"></a>
+              <a href="https://www.myntra.com" target="_blank" rel="noopener noreferrer" title="Myntra"><img src="https://www.google.com/s2/favicons?domain=myntra.com&sz=64" alt="Myntra favicon" loading="lazy"></a>
+              <a href="https://www.ajio.com" target="_blank" rel="noopener noreferrer" title="AJIO"><img src="https://www.google.com/s2/favicons?domain=ajio.com&sz=64" alt="AJIO favicon" loading="lazy"></a>
+              <a href="https://www.croma.com" target="_blank" rel="noopener noreferrer" title="Croma"><img src="https://www.google.com/s2/favicons?domain=croma.com&sz=64" alt="Croma favicon" loading="lazy"></a>
+              <a href="https://www.nykaa.com" target="_blank" rel="noopener noreferrer" title="Nykaa"><img src="https://www.google.com/s2/favicons?domain=nykaa.com&sz=64" alt="Nykaa favicon" loading="lazy"></a>
+              <span class="more-stores">+4</span>
+            </div>
+          </div>
+          </div><!-- /home-helpers -->
+
+
+
+          <footer class="page-footer"><div class="footer-brand"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="26" height="26"><span>Deal-It</span></div><span>Made for better decisions, not more scrolling.</span><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button id="print-page" class="link-button">Print</button><button id="back-to-top" class="link-button">Back to top ↑</button></div></footer>
+        </section>
+
+        <section id="history-view" class="view standard-view">
+          <div class="view-heading"><div class="eyebrow">PRICE OBSERVATIONS</div><h1>Price history, earned over time.</h1><p>Deal-It records prices it actually sees while you use it on this device. It doesn't invent a backdated chart.</p></div>
+          <div class="history-intro"><div class="history-icon">⌁</div><div><strong>How the chart works</strong><p>Every successful search can add an observation. Repeated observations make the trend meaningful; a single point is only a starting record.</p></div></div>
+          <div id="history-content" class="history-content"><div class="empty-state"><div class="empty-mark">⌁</div><h3>No observed prices yet</h3><p>Search a product and Deal-It will save any actual prices exposed by the source. You can also view sample charts using “Try sample data”.</p><button class="submit-button" data-view="home">Start a search ↗</button></div></div>
+        </section>
+
+        <section id="themes-view" class="view standard-view">
+          <div class="view-heading"><div class="eyebrow">MAKE IT YOURS</div><h1>Choose your Deal-It mood.</h1><p>Pick a soft pastel palette and a light or dark finish. Your choice applies across the entire app and stays saved in this browser.</p></div>
+          <div class="themes-panel">
+            <section class="themes-card"><div class="setting-row"><div><strong>Light or dark</strong><p>Each palette is tuned for both appearances.</p></div><div class="segmented-control" role="group" aria-label="Appearance mode"><button data-mode="light">☼ Light</button><button data-mode="dark" class="selected">☾ Dark</button><button data-mode="system">◐ System</button></div></div></section>
+            <section class="themes-card"><div class="setting-heading"><strong>Pastel palettes</strong><p>Choose one to refresh the accent colour, surfaces and small details everywhere.</p></div><div class="palette-list">
+              <button class="palette-choice selected" data-palette="mint"><span class="palette-swatch mint-swatch"><i></i><i></i><i></i></span><span><strong>Mint</strong><small>Fresh, balanced</small></span><span class="palette-check">✓</span></button>
+              <button class="palette-choice" data-palette="lavender"><span class="palette-swatch lavender-swatch"><i></i><i></i><i></i></span><span><strong>Lavender</strong><small>Soft, composed</small></span><span class="palette-check">✓</span></button>
+              <button class="palette-choice" data-palette="peach"><span class="palette-swatch peach-swatch"><i></i><i></i><i></i></span><span><strong>Peach</strong><small>Warm, grounded</small></span><span class="palette-check">✓</span></button>
+              <button class="palette-choice" data-palette="sky"><span class="palette-swatch sky-swatch"><i></i><i></i><i></i></span><span><strong>Sky</strong><small>Clear, cool</small></span><span class="palette-check">✓</span></button>
+              <button class="palette-choice" data-palette="rose"><span class="palette-swatch rose-swatch"><i></i><i></i><i></i></span><span><strong>Rose</strong><small>Subtle, warm</small></span><span class="palette-check">✓</span></button>
+            </div></section>
+          </div>
+        </section>
+
+        <section id="legal-view" class="view standard-view">
+          <div class="view-heading"><div class="eyebrow">DEAL-IT DOCUMENTATION</div><h1 id="legal-title">About your data.</h1><p id="legal-subtitle">A plain-language description of this local application.</p></div>
+          <article class="legal-document" id="legal-document"></article>
+          <button class="quiet-button" data-view="home">← Back to Deal-It</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <aside id="work-monitor" class="work-monitor" aria-label="Deal-It work monitor">
+    <div class="monitor-head" id="monitor-drag-handle">
+      <div class="monitor-brand-mark"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="22" height="22"></div>
+      <div class="monitor-title-wrap"><strong>Work monitor</strong><small id="monitor-status-label">Ready · local workspace</small></div>
+      <button class="monitor-minimize" id="monitor-minimize" title="Minimise monitor" aria-label="Minimise monitor">−</button>
+    </div>
+    <div class="monitor-body">
+      <div class="monitor-overview"><span class="monitor-pulse" id="monitor-pulse"></span><div><strong id="monitor-current-stage">Ready for your search</strong><small id="monitor-time">App initialised</small></div><span class="monitor-percent" id="monitor-percent">100%</span></div>
+      <div class="monitor-progress-track"><span id="monitor-progress-fill" style="width:100%"></span></div>
+      <div class="monitor-steps" id="monitor-steps">
+        <div class="monitor-step done"><span class="step-state">✓</span><span><strong>App initialised</strong><small>Local workspace and database</small></span><time>done</time></div>
+        <div class="monitor-step done"><span class="step-state">✓</span><span><strong>Search pipeline ready</strong><small>Retail domains and fallback links</small></span><time>ready</time></div>
+        <div class="monitor-step pending"><span class="step-state">·</span><span><strong>Waiting for a product</strong><small>No search has started yet</small></span><time>—</time></div>
+      </div>
+      <div class="monitor-foot"><span id="monitor-foot-note">10 retailer domains configured</span><button id="monitor-details" class="link-button">History ↗</button></div>
+    </div>
+  </aside>
+  <button id="monitor-bubble" class="monitor-bubble hidden" aria-label="Open work monitor" title="Open Deal-It work monitor"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="28" height="28"><span class="bubble-ring" id="bubble-ring"></span></button>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="confirm-dialog" class="app-dialog"><form method="dialog"><div class="dialog-mark">!</div><h2 id="dialog-title">Confirm action</h2><p id="dialog-message">Are you sure?</p><div class="dialog-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="submit-button" id="dialog-confirm" value="confirm">Confirm</button></div></form></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

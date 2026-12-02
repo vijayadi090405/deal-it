@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dealit-ranking
+  labels: { app: dealit-ranking }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dealit-ranking }
+  template:
+    metadata:
+      labels: { app: dealit-ranking }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: ranking-service
+          image: dealit/ranking-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8790 }
+          env:
+            - { name: RANKER_HOST, value: "0.0.0.0" }
+            - { name: RANKER_PORT, value: "8790" }
+          readinessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 300m, memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ranking-service
+spec:
+  selector: { app: dealit-ranking }
+  ports:
+    - { name: http, port: 8790, targetPort: http }

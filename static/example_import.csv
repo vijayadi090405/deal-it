@@ -1,0 +1,3 @@
+title,brand,category,merchant,price,rating,review_count,description,reviews,url
+"Example Demo Phone",Example Mobile,phone,"Local reference dataset",24999,4.4,12840,"Fictional record used as an import template example","Battery lasts well || Camera is good || Phone overheats while gaming",https://www.amazon.in/s?k=smartphone
+"Example Demo Running Shoe",Example Athletics,shoes,"Local reference dataset",2499,4.3,3850,"Fictional shoe record; replace with your own collected dataset","Comfortable fit || Good value || Sole wears down quickly",https://www.myntra.com/search?q=running%20shoes

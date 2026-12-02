@@ -1,0 +1,50 @@
+services:
+  dealit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dealit/app:local
+    ports:
+      - "8787:8787"
+    environment:
+      DEALIT_HOST: 0.0.0.0
+      DEALIT_PORT: 8787
+      RANKER_URL: http://ranking-service:8790
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5vl:3b}
+      OLLAMA_VISION_MODEL: ${OLLAMA_VISION_MODEL:-qwen2.5vl:3b}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      SERPER_API_KEY: ${SERPER_API_KEY:-}
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      DEALIT_DB: /app/persist/deallit.sqlite3
+    volumes:
+      - dealit-data:/app/persist
+    depends_on:
+      ranking-service:
+        condition: service_started
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+
+  ranking-service:
+    build:
+      context: ./ranking-service
+      dockerfile: Dockerfile
+    image: dealit/ranking-service:local
+    environment:
+      RANKER_HOST: 0.0.0.0
+      RANKER_PORT: 8790
+    expose:
+      - "8790"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  dealit-data:

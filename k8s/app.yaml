@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dealit-config
+data:
+  DEALIT_HOST: "0.0.0.0"
+  DEALIT_PORT: "8787"
+  RANKER_URL: "http://ranking-service:8790"
+  OPENAI_MODEL: "gpt-4o-mini"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dealit-data
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dealit-app
+  labels: { app: dealit-app }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dealit-app }
+  template:
+    metadata:
+      labels: { app: dealit-app }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: dealit
+          image: dealit/app:1.2.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8787 }
+          envFrom:
+            - configMapRef: { name: dealit-config }
+            - secretRef: { name: dealit-secret, optional: true }
+          env:
+            - name: DEALIT_DB
+              value: /app/persist/deallit.sqlite3
+          volumeMounts:
+            - { name: data, mountPath: /app/persist }
+          readinessProbe:
+            httpGet: { path: /api/health, port: http }
+            initialDelaySeconds: 8
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/health, port: http }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: 750m, memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: dealit-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dealit-app
+spec:
+  selector: { app: dealit-app }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+  type: ClusterIP
