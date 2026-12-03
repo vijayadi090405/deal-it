@@ -1,0 +1,304 @@
+{
+  "notice": "Illustrative demo data only. These prices, ratings, sellers, and price points are not live listings and must not be used to make a purchase decision.",
+  "products": [
+    {
+      "product_id": "demo-phone-a",
+      "title": "Demo Smartphone A · 128 GB",
+      "brand": "Example Mobile",
+      "category": "phone",
+      "merchant": "Amazon India (demo)",
+      "domain": "amazon.in",
+      "price": 24999,
+      "rating": 4.4,
+      "review_count": 12840,
+      "description": "Illustrative mid-range phone record with OLED display, 128 GB storage and all-day battery. Sample specifications are fictional.",
+      "features": [
+        "OLED display",
+        "128 GB storage",
+        "All-day battery"
+      ],
+      "demo": true,
+      "url": "https://www.amazon.in/s?k=smartphone"
+    },
+    {
+      "product_id": "demo-phone-b",
+      "title": "Demo Smartphone A · 128 GB",
+      "brand": "Example Mobile",
+      "category": "phone",
+      "merchant": "Flipkart (demo)",
+      "domain": "flipkart.com",
+      "price": 23799,
+      "rating": 4.2,
+      "review_count": 21310,
+      "description": "Illustrative alternate-store offer for the same fictional demo model. Sample specifications are fictional.",
+      "features": [
+        "OLED display",
+        "128 GB storage",
+        "All-day battery"
+      ],
+      "demo": true,
+      "url": "https://www.flipkart.com/search?q=smartphone"
+    },
+    {
+      "product_id": "demo-phone-c",
+      "title": "Demo Smartphone B · 256 GB",
+      "brand": "Example Mobile",
+      "category": "phone",
+      "merchant": "Croma (demo)",
+      "domain": "croma.com",
+      "price": 27990,
+      "rating": 4.6,
+      "review_count": 6940,
+      "description": "Illustrative fictional upgrade model with more storage and a higher sample rating.",
+      "features": [
+        "OLED display",
+        "256 GB storage",
+        "Fast charging"
+      ],
+      "demo": true,
+      "url": "https://www.croma.com/searchB?q=smartphone"
+    },
+    {
+      "product_id": "demo-shoe-a",
+      "title": "Demo Everyday Running Shoe",
+      "brand": "Example Athletics",
+      "category": "shoes",
+      "merchant": "Myntra (demo)",
+      "domain": "myntra.com",
+      "price": 2499,
+      "rating": 4.3,
+      "review_count": 3850,
+      "description": "Illustrative running shoe for a sample comparison; fit and cushioning details are fictional.",
+      "features": [
+        "Breathable upper",
+        "Neutral cushioning",
+        "Daily running"
+      ],
+      "demo": true,
+      "url": "https://www.myntra.com/search?q=running%20shoes"
+    },
+    {
+      "product_id": "demo-shoe-b",
+      "title": "Demo Everyday Running Shoe",
+      "brand": "Example Athletics",
+      "category": "shoes",
+      "merchant": "AJIO (demo)",
+      "domain": "ajio.com",
+      "price": 2199,
+      "rating": 4.1,
+      "review_count": 5200,
+      "description": "A second illustrative offer for the fictional running shoe.",
+      "features": [
+        "Breathable upper",
+        "Neutral cushioning",
+        "Daily running"
+      ],
+      "demo": true,
+      "url": "https://www.ajio.com/search/?text=running%20shoes"
+    },
+    {
+      "product_id": "demo-laptop-a",
+      "title": "Demo Student Laptop · 16 GB / 512 GB",
+      "brand": "Example Computing",
+      "category": "laptop",
+      "merchant": "Amazon India (demo)",
+      "domain": "amazon.in",
+      "price": 58999,
+      "rating": 4.3,
+      "review_count": 8640,
+      "description": "Fictional sample laptop record for coding, study and everyday work. Specifications and values are illustrative.",
+      "features": [
+        "16 GB memory",
+        "512 GB SSD",
+        "Student use"
+      ],
+      "demo": true,
+      "url": "https://www.amazon.in/s?k=laptop"
+    },
+    {
+      "product_id": "demo-laptop-b",
+      "title": "Demo Student Laptop · 16 GB / 512 GB",
+      "brand": "Example Computing",
+      "category": "laptop",
+      "merchant": "Reliance Digital (demo)",
+      "domain": "reliancedigital.in",
+      "price": 55990,
+      "rating": 4.1,
+      "review_count": 4320,
+      "description": "A second fictional store record with a different sample price and rating.",
+      "features": [
+        "16 GB memory",
+        "512 GB SSD",
+        "Student use"
+      ],
+      "demo": true,
+      "url": "https://www.reliancedigital.in/search?q=laptop"
+    },
+    {
+      "product_id": "demo-clothing-a",
+      "title": "Demo Cotton Everyday Shirt",
+      "brand": "Example Apparel",
+      "category": "clothing",
+      "merchant": "Myntra (demo)",
+      "domain": "myntra.com",
+      "price": 1199,
+      "rating": 4.4,
+      "review_count": 2750,
+      "description": "Fictional casual shirt record. Fabric, fit and sample rating are examples only.",
+      "features": [
+        "Cotton blend",
+        "Regular fit",
+        "Everyday wear"
+      ],
+      "demo": true,
+      "url": "https://www.myntra.com/search?q=casual%20shirt"
+    },
+    {
+      "product_id": "demo-clothing-b",
+      "title": "Demo Cotton Everyday Shirt",
+      "brand": "Example Apparel",
+      "category": "clothing",
+      "merchant": "AJIO (demo)",
+      "domain": "ajio.com",
+      "price": 999,
+      "rating": 4.2,
+      "review_count": 3160,
+      "description": "Second fictional shirt store record used to demonstrate sorting and rating counts.",
+      "features": [
+        "Cotton blend",
+        "Regular fit",
+        "Everyday wear"
+      ],
+      "demo": true,
+      "url": "https://www.ajio.com/search/?text=casual%20shirt"
+    },
+    {
+      "product_id": "demo-headphones-a",
+      "title": "Demo Wireless Headphones",
+      "brand": "Example Audio",
+      "category": "headphones",
+      "merchant": "Croma (demo)",
+      "domain": "croma.com",
+      "price": 2999,
+      "rating": 4.5,
+      "review_count": 4280,
+      "description": "Fictional wireless headphone entry for comparing sound and comfort categories. Specifications are illustrative.",
+      "features": [
+        "Bluetooth",
+        "Over-ear",
+        "Sample battery claim"
+      ],
+      "demo": true,
+      "url": "https://www.croma.com/searchB?q=wireless%20headphones"
+    },
+    {
+      "product_id": "demo-headphones-b",
+      "title": "Demo Wireless Headphones",
+      "brand": "Example Audio",
+      "category": "headphones",
+      "merchant": "Flipkart (demo)",
+      "domain": "flipkart.com",
+      "price": 2699,
+      "rating": 4.2,
+      "review_count": 5390,
+      "description": "Alternate fictional listing for the demo headphones.",
+      "features": [
+        "Bluetooth",
+        "Over-ear",
+        "Sample battery claim"
+      ],
+      "demo": true,
+      "url": "https://www.flipkart.com/search?q=wireless%20headphones"
+    }
+  ],
+  "price_histories": {
+    "demo-phone-a": [
+      27999,
+      26999,
+      25999,
+      26999,
+      24499,
+      24999
+    ],
+    "demo-phone-b": [
+      25999,
+      24999,
+      24599,
+      23999,
+      22999,
+      23799
+    ],
+    "demo-phone-c": [
+      29990,
+      28990,
+      28490,
+      27990,
+      27490,
+      27990
+    ],
+    "demo-shoe-a": [
+      2999,
+      2799,
+      2699,
+      2499,
+      2599,
+      2499
+    ],
+    "demo-shoe-b": [
+      2699,
+      2499,
+      2399,
+      2299,
+      2099,
+      2199
+    ],
+    "demo-laptop-a": [
+      64999,
+      62999,
+      61999,
+      60999,
+      57999,
+      58999
+    ],
+    "demo-laptop-b": [
+      62990,
+      59990,
+      57990,
+      56990,
+      54990,
+      55990
+    ],
+    "demo-clothing-a": [
+      1499,
+      1399,
+      1299,
+      1199,
+      1099,
+      1199
+    ],
+    "demo-clothing-b": [
+      1299,
+      1199,
+      1149,
+      1099,
+      949,
+      999
+    ],
+    "demo-headphones-a": [
+      3499,
+      3299,
+      3199,
+      3099,
+      2899,
+      2999
+    ],
+    "demo-headphones-b": [
+      3199,
+      2999,
+      2899,
+      2799,
+      2599,
+      2699
+    ]
+  }
+}
