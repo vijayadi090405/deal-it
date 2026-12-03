@@ -223,3 +223,22 @@ Use clearly labelled synthetic/demo catalogue data for screenshots and public de
 - [ ] Add deployment-specific environment documentation.
 - [ ] Add CI checks for Python tests and Java tests.
 - [ ] Document measured search coverage and ranking evaluation methodology.
+
+## Free hosted demo (Render)
+
+This repository can be deployed as a single Flask web service on Render. Use Python 3, build command `pip install -r requirements.txt`, and start command `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`. Select the Free instance.
+
+### Demo limitations and optional API keys
+
+- The app opens without API keys. The bundled demo catalogue and deterministic ranking/follow-up behavior can be demonstrated without paid services.
+- Live retailer discovery uses public Bing/DuckDuckGo fallbacks when no search-provider key is configured. These public sources can block automated requests or return incomplete results; this is not guaranteed live Google Shopping data.
+- Set `GEMINI_API_KEY` in Render's Environment settings to enable Gemini-powered query understanding, summaries, and assistant responses.
+- Set `SERPAPI_API_KEY` or `SERPER_API_KEY` to enable structured shopping-result providers. Provider accounts may have quotas or charges; check their current pricing before use.
+- Image-based product identification requires a working vision provider. A local Ollama server at `127.0.0.1` on Render will not exist, so configure a supported remote vision provider before promising image recognition in the hosted demo.
+- The optional Java ranker is not required; Python ranking fallback is included.
+
+Do not put API keys in this repository. Add them only in Render → your service → Environment. Do not commit `.env`.
+
+### Important free-host behavior
+
+Render Free services sleep after 15 minutes without traffic and can take about a minute to wake. Their filesystem is temporary: SQLite history, saved products, imported datasets, and other runtime changes can disappear on restart, redeploy, or spin-down. Treat this deployment as a portfolio demo, not a persistent production service.
