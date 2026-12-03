@@ -9,7 +9,7 @@
 ![Java](https://img.shields.io/badge/Java%20Ranker-ED8B00?logo=openjdk&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-[Demo](#demo) · [Setup](#getting-started) · [Architecture](#architecture)
+[Demo](#[demo](https://deal-it.onrender.com/)) · [Setup](#getting-started) · [Architecture](#architecture)
 
 </div>
 
